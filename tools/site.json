@@ -16,9 +16,9 @@
       "title": "Allenes",
       "status": "implemented",
       "old": {"rev": "fbf1e01", "label": "dev", "options": []},
-      "new": {"rev": "a24c95c", "label": "atropisomers", "options": ["-EnhancedStereochemistry"]},
+      "new": {"rev": "d65f3fa", "label": "atropisomers", "options": ["-EnhancedStereochemistry"]},
       "docs": "stereochemistry",
-      "tracking": {"branch": "feature/allenes", "issues": [221, 286], "prs": []}
+      "tracking": {"branch": "feature/allenes", "issues": [221, 286], "prs": [251]}
     },
     {
       "key": "double-bond-ez",
