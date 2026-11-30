@@ -551,6 +551,26 @@ def group(title, items, cls=""):
     return f'<div class="group"><h4>{title}</h4><ul>{lis}</ul></div>'
 
 
+FOLDER_REDIRECT = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<link rel="canonical" href="explain.html">
+<meta http-equiv="refresh" content="0; url=explain.html">
+</head>
+<body><p><a href="explain.html">{title}</a></p></body>
+</html>
+"""
+
+
+def folder_redirects():
+    """<key>/index.html -> explain.html, so the bare folder URL works."""
+    for spec in SPECS:
+        page = FOLDER_REDIRECT.format(title=html.escape(spec["title"]))
+        open(os.path.join(ROOT, spec["key"], "index.html"), "w").write(page)
+
+
 def landing(counts):
     """Root index.html: one row per spec with what exists of its documents."""
     rows = []
@@ -689,6 +709,7 @@ def build():
         open(os.path.join(ROOT, spec, "examples", "index.html"), "w").write(page)
 
     landing({spec: sum(n for n, _ in parts) for spec, parts in sections.items()})
+    folder_redirects()
 
 
 if __name__ == "__main__":
