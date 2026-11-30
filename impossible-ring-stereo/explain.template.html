@@ -54,28 +54,30 @@ chemist meant the one on the right.</p>
 clockwise, from the other end anticlockwise. So when both bridgehead substituents point
 out, the two bridgeheads have <i>mirror-image</i> local configurations. Equal configurations
 mean one points in.</p>
-<p>"In" exists only in large cages, around bicyclo[4.4.4] (about 12 bridge atoms). The proposal
-flags it up to 8 bridge atoms: bicyclo[2.2.1], [2.2.2], [3.2.1], [3.3.1] and similar.
+<p>The smallest known "in" bridgehead is in bicyclo[4.3.1]decan-10-one (8 bridge atoms,
+Winkler 1988). The check flags it up to 7 bridge atoms: bicyclo[2.2.1], [2.2.2], [3.2.1],
+[3.3.1], [4.2.1] and similar.
 The limits are literature values and need checking.</p>
 
 <h2 id="trans">Small rings fused trans</h2>
 <p>A ring fusion is the same test with a zero-atom bridge. A cyclopropane fused to a
-cyclohexane must be cis; trans would need a ring of at least 7.</p>
+cyclopentane must be cis; trans needs a ring of at least 6 (trans-bicyclo[4.1.0]heptanes
+are known compounds).</p>
 <div class="two">
   <div class="pic">$cis_pic</div>
-  <div><h3>cis-Bicyclo[4.1.0]heptane</h3>
+  <div><h3>cis-Bicyclo[3.1.0]hexane</h3>
   <div class="result"><span class="inchi">$cis_tail</span></div>
-  <p>The real compound (norcarane).</p></div>
+  <p>The real compound.</p></div>
 </div>
 <div class="two">
   <div class="pic">$trans_pic</div>
-  <div><h3>trans-Bicyclo[4.1.0]heptane</h3>
+  <div><h3>trans-Bicyclo[3.1.0]hexane</h3>
   <div class="result"><span class="inchi">$trans_tail</span></div>
   <p>Cannot exist, yet gets its own InChI, without any warning.</p></div>
 </div>
 <div class="scroll"><table>
   <tr><th>Smaller ring</th><th>Trans-fused partner</th></tr>
-  <tr><td>3</td><td>impossible below 7 (trans-bicyclo[5.1.0] is isolable)</td></tr>
+  <tr><td>3</td><td>impossible below 6 (trans-bicyclo[4.1.0]heptanes are known)</td></tr>
   <tr><td>4</td><td>impossible below 5 (trans-bicyclo[3.2.0] is strained but known)</td></tr>
   <tr><td>5 or more</td><td>allowed</td></tr>
 </table></div>

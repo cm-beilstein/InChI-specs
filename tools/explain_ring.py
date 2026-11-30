@@ -16,9 +16,9 @@ DATA = os.path.join(SPECS, "impossible-ring-stereo", "datasets")
 DRAWN_H = "M  V30 8 1 8 9 CFG=1"
 FLIPPED_H = "M  V30 8 1 8 9 CFG=3"
 
-# Bicyclo[4.1.0]heptane, junction atoms 3 and 5 (cis/trans from a 3D model)
-CIS = "C1CC[C@H]2C[C@H]2C1"
-TRANS = "C1CC[C@H]2C[C@@H]2C1"
+# Bicyclo[3.1.0]hexane (cis/trans from a 3D model: trans has no 3D structure)
+CIS = "C1C[C@H]2C[C@H]2C1"
+TRANS = "C1C[C@H]2C[C@@H]2C1"
 
 
 def standard(mol):
@@ -48,7 +48,7 @@ def bridged():
 
 
 def fused():
-    """Trans fusion: a cyclopropane cannot be trans-fused to a cyclohexane."""
+    """Trans fusion: a cyclopropane cannot be trans-fused to a cyclopentane."""
     cis_tail, trans_tail = standard(CIS), standard(TRANS)
     assert cis_tail != trans_tail, cis_tail
     assert warning(TRANS) == "", warning(TRANS)

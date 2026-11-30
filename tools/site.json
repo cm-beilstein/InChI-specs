@@ -44,7 +44,7 @@
       "status": "proposed",
       "new": {"rev": "09043c1", "label": "atropisomers", "options": []},
       "docs": "impossible-ring-stereo",
-      "tracking": {"issues": [287], "prs": []}
+      "tracking": {"branch": "feature/287-impossible-ring-stereo", "issues": [287], "prs": []}
     },
     {
       "key": "inchi-versioning",
