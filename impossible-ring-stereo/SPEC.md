@@ -10,7 +10,7 @@
 | **Requirement prefix** | `RS-` |
 | **Readiness** | ready — limits checked against the literature, warning text and scope (isolated bicycles) agreed, confirmed 2026-11-30 |
 | **Kick-off documents** | [`docs/impossible-ring-stereo/`](../docs/impossible-ring-stereo/) |
-| **Change history** | 0.1 (2026-10-23) — initial spec from [IUPAC-InChI/InChI#287]; strings measured with `atropisomers` 09043c1, standard options. 0.2 (2026-11-30) — implemented on `feature/287-impossible-ring-stereo` (`076cb68` tests, `6cac4d9` code, base `dev` `2e23453`). Literature check (§5.A): in,out-bicyclo[4.3.1]decan-10-one (bridge sum 8) and trans-bicyclo[4.1.0]heptanes are known, so in/out is flagged up to bridge sum 7 (was 8) and a 3-ring needs a trans partner of at least 6 (was 7). Warning text decided (§5.B). Only isolated bicycles are checked (§5.D), scope accepted by C. Müller. PR #341; site: examples page (molecules 141–156) and workflow diagram. Strings measured with `6cac4d9` and `dev` `2e23453`. 0.3 (2026-11-30) — review of PR #341 (F. Bänsch): label and atoms written as one string per component (an intervening warning could detach the atom list); cut lists end in `...`; the red `!` of the display structure is kept for ambiguous stereo only; DOIs for all limits, [VERMA] for trans-[3.2.0]; CI regression reference updated for two true positives; scope (§5.F, §5.G). Commits `f1a490b` tests, `66b7400` code. |
+| **Change history** | 0.1 (2026-10-23) — initial spec from [IUPAC-InChI/InChI#287]; strings measured with `atropisomers` 09043c1, standard options. 0.2 (2026-11-30) — implemented on `feature/287-impossible-ring-stereo` (`076cb68` tests, `6cac4d9` code, base `dev` `2e23453`). Literature check (§5.A): in,out-bicyclo[4.3.1]decan-10-one (bridge sum 8) and trans-bicyclo[4.1.0]heptanes are known, so in/out is flagged up to bridge sum 7 (was 8) and a 3-ring needs a trans partner of at least 6 (was 7). Warning text decided (§5.B). Only isolated bicycles are checked (§5.D), scope accepted by C. Müller. PR #341; site: examples page (molecules 141–156) and workflow diagram. Strings measured with `6cac4d9` and `dev` `2e23453`. 0.3 (2026-11-30) — review of PR #341 (F. Bänsch): label and atoms written as one string per component (an intervening warning could detach the atom list); cut lists end in `...`; the red `!` of the display structure is kept for ambiguous stereo only; DOIs for all limits, [MANN] for trans-[3.2.0] (humilisin E dropped: there the cyclononene is trans-fused to the bicycle); CI regression reference updated for two true positives; scope (§5.F, §5.G). Commits `f1a490b` tests, `66b7400` code. |
 
 > Normative keywords (MUST/SHOULD/MAY) per [RFC 2119](../README.md#requirement-conventions-normative);
 > shared glossary and conventions in the [README](../README.md).
@@ -65,14 +65,16 @@ and wording settled by C. Müller, 2026-11-30:
 3. **In/out bridgeheads (bridge length ≥ 1 for all three bridges):** impossible at bridge
    sum ≤ 7 ([2.2.1], [2.2.2], [3.2.1], [3.3.1], [4.2.1], …). in,out-Bicyclo[4.3.1]decan-10-one,
    sum 8, is known [WINKLER]; its in/out form is 42 kcal/mol above out/out (MMFF), while
-   every sum-7 in/out form is ≥ 49 kcal/mol above or has no 3D structure at all. Sum 8 is
-   not flagged, although in/out [4.2.2] and [3.3.2] have no 3D structure (conservative).
+   every sum-7 in/out form is ≥ 49 kcal/mol above or was not embedded at all. Sum 8 is
+   not flagged, although our embedding found no in/out [4.2.2] or [3.3.2] (conservative).
+   Embedding does not separate the cases (the PR #341 review embedded some warned ones);
+   the limits rest on the literature.
 4. **Trans ring fusion (one zero-length bridge):**
 
    | Smaller ring | Impossible when the partner ring is | Known boundary case |
    |---|---|---|
    | 3 | below 6 | trans-bicyclo[4.1.0]heptanes [PAUKSTELIS-KAO], trans-bicyclo[4.1.0]hept-3-ene [GASSMAN] |
-   | 4 | below 5 | trans-fused bicyclo[3.2.0]heptane, core of humilisin E [VERMA] |
+   | 4 | below 5 | trans-bicyclo[3.2.0]heptane [MANN] |
    | ≥ 5 | — (allowed) | trans-hydrindane, trans-decalin |
 
 5. **Small rings with multiple bonds** (warnings, not stereo; not implemented): E double
@@ -125,7 +127,8 @@ return code).
 - **G2** — trans-bicyclo[3.1.0]hexane and trans-bicyclo[2.2.0]hexane warn; their cis forms, trans-bicyclo[4.1.0], [5.1.0], [3.2.0] and trans-decalin do not; in/out [4.2.1] (sum 7) warns, in/out [4.3.1] (sum 8, known) does not. 🟡 passes, not yet in the repo (`test_impossible_ring_stereo`).
 - **G3** — for every molfile the InChI equals the `dev` output (RS-R3). 🟡 passes, not yet in the repo (same test).
 
-Further measurements (`6cac4d9` against `dev` `2e23453`):
+Further measurements (`6cac4d9` against `dev` `2e23453`; not repeated for `66b7400`, which
+changes only the warning text and the display mask):
 
 - InChI and AuxInfo identical for 5,612 InChIs: the bundled test SDFs, the dataset and
   example files of all specs and 22 natural products, standard and `-FixedH -RecMet`.
@@ -133,7 +136,7 @@ Further measurements (`6cac4d9` against `dev` `2e23453`):
   isolated bicycles are actually checked (camphor, pinene, cineole, carane, thujone,
   tropinone, cocaine, epibatidine, hydrindanes); morphine, strychnine, paclitaxel, the
   steroids and other polycycles are skipped (§5.D).
-- Inverting one bridgehead of camphor, cocaine or epibatidine (none has a 3D structure)
+- Inverting one bridgehead of camphor, cocaine or epibatidine (none embedded by us)
   warns each time: heteroatom bridges and substituted polycycles are covered.
 - Library: `MakeINCHIFromMolfileText` returns the same message.
 
@@ -142,7 +145,7 @@ Further measurements (`6cac4d9` against `dev` `2e23453`):
 - ~~**A. Ring-size limits unverified.**~~ Resolved in 0.2: trans-bicyclo[4.1.0]heptanes are
   known [PAUKSTELIS-KAO], so the 3-ring limit moved from partner < 7 to partner < 6;
   trans-[3.2.0] known; trans-[2.2.0]: no synthesis found, computed strain ≈ 93 kcal/mol;
-  trans-[3.1.0]: no 3D structure (RDKit/MMFF). In,out-bicyclo[4.3.1]decan-10-one is known
+  trans-[3.1.0]: not embedded by us (RDKit/MMFF). In,out-bicyclo[4.3.1]decan-10-one is known
   [WINKLER], so the in/out limit moved from sum ≤ 8 to sum ≤ 7.
 - ~~**B. Warning text and channel.**~~ Resolved in 0.2: "Impossible ring stereo: atoms a,b",
   in addition to "Ambiguous stereo".
@@ -150,7 +153,7 @@ Further measurements (`6cac4d9` against `dev` `2e23453`):
   new data structures.
 - **D. Isolated bicycles only.** A bridge whose atoms branch into a further ring ends the
   search, so any ring system with a third ring is not checked at all: steroids, morphinans,
-  cages (RS-R4). A cyclopropane trans-fused inside a tricycle (no 3D structure) gets no
+  cages (RS-R4). A cyclopropane trans-fused inside a tricycle (not embedded by us) gets no
   warning; `test_polycycle_not_checked` pins this as an expected failure.
 - **E. Merge with Spec 4.** The atropisomers branch also hooks into the end of
   `set_stereo_parity` (`set_atrop_axes_parity`); expect a small conflict there.
@@ -160,8 +163,9 @@ Further measurements (`6cac4d9` against `dev` `2e23453`):
   bridge are untested.
 - **G. Perspective drawings.** Norbornanes drawn in perspective with wedges from both
   bridgeheads to C7 encode in/out and warn (two in mcule_20000). Correct for what is drawn,
-  surprising to a chemist. The CI set has two such true positives, `Stereo-test3.#010`
-  (1,3-dimethylbicyclo[1.1.1]pentane, in/out) and a La record of `Stereo-test3`.
+  surprising to a chemist. The CI regression set has two more true positives,
+  `Stereo-test3.#010` (1,3-dimethylbicyclo[1.1.1]pentane drawn in/out) and a La record of
+  `Stereo-test3`.
 
 ## 6. Assumptions & dependencies
 
@@ -197,9 +201,8 @@ both; only the warning differs.
   The synthesis of trans-bicyclo[4.3.1]decan-10-one", *Tetrahedron Lett.* 1988, 29, 4691.
   doi:10.1016/S0040-4039(00)80582-1 ("trans" here is the in/out isomer);
   series: J. D. Winkler et al., *J. Am. Chem. Soc.* 1991, 113, 8839.
-- [VERMA] Verma, Pallerla, Rolig, Pihko, "Humilisin E: Strategy for the
-  Synthesis and Access to the Functionalized Bicyclic Core", *J. Org. Chem.* 2024.
-  doi:10.1021/acs.joc.4c00358
+- [MANN] G. Mann, "cis- und trans-Bicyclo-(3,2,0)-heptan", *Z. Chem.* 1966, 6, 106.
+  doi:10.1002/zfch.19660060306
 - Review (not consulted in full): R. W. Alder, S. P. East, "In/Out Isomerism", *Chem. Rev.*
   1996. doi:10.1021/cr940246k
 

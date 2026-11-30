@@ -7,7 +7,7 @@ written by RDKit from the SMILES below with 2D coordinates and wedges.
 
 "3D" is the independent feasibility check: RDKit embedding with MMFF optimisation, stereo
 verified after embedding; for fused rings also the H–C–C–H dihedral at the fusion bond
-(cis ≈ 0°, trans ≥ 150°). "none" means no 3D structure keeps the drawn stereo.
+(cis ≈ 0°, trans ≥ 150°). "none" means our embedding (one seed) found no 3D structure that keeps the drawn stereo; it is not proof. With ETKDG + MMFF94 and seeds 1/7/42 the PR #341 review embedded `bicyclononane_in_out`, `inout_bicyclo421` and `trans_bicyclo220` with stereo kept. The limits rest on the literature, not on embedding.
 
 | File / input | Molecule | Source | 3D | Warns |
 |---|---|---|---|---|
