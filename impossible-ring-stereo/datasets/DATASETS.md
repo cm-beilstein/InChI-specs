@@ -39,6 +39,9 @@ verified after embedding; for fused rings also the H–C–C–H dihedral at the
 | `cis_bicyclo220.mol` | cis-bicyclo[2.2.0]hexane | constructed | ok | no |
 | `trans_bicyclo320.mol` | trans-bicyclo[3.2.0]heptane | constructed | ok (+20 kcal/mol) | no: known |
 | `trans_decalin.mol` | trans-decalin | constructed | ok | no |
+| `inout_bicyclo321_3d.mol` | in/out bicyclo[3.2.1]octane, 3D with explicit H: MMFF out/out geometry, one bridgehead H reflected through its carbon into the cage | constructed (PR #341 review) | n/a | yes, plus Ambiguous stereo |
+| `outout_bicyclo321_3d.mol` | out/out bicyclo[3.2.1]octane, 3D with explicit H (MMFF) | constructed | ok | no |
+| `ambiguous_second.mol` | 8,8-diethyl in/out bicyclo[3.2.1]octane + trans-bicyclo[3.1.0]hexane carrying a CFClBr group drawn with three wedges (ambiguous centre) | constructed (PR #341 review): the ambiguous warning lands between the two components | none | yes, label repeated per component |
 
 The bicyclo[2.2.0] SMILES are easy to misread (`@`/`@@` across ring-closure digits): the
 labels follow the measured dihedral, not the SMILES at first sight.

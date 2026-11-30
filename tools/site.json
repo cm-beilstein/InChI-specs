@@ -43,7 +43,7 @@
       "title": "Physically impossible ring stereo (in/out bridgeheads, trans fusion)",
       "status": "implemented",
       "old": {"rev": "2e23453", "label": "dev", "options": []},
-      "new": {"rev": "6cac4d9", "label": "feature/287-impossible-ring-stereo", "options": []},
+      "new": {"rev": "66b7400", "label": "feature/287-impossible-ring-stereo", "options": []},
       "showWarnings": true,
       "docs": "impossible-ring-stereo",
       "tracking": {"branch": "feature/287-impossible-ring-stereo", "issues": [287], "prs": [341]}

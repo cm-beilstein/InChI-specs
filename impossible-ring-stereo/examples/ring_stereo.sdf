@@ -634,7 +634,7 @@ InChI=1S/C8H14.C6H10/c1-2-7-4-5-8(3-1)6-7;1-2-5-4-6(5)3-1/h7-8H,1-6H2;5-6H,1-4H2
 
 
 >  <NEW_WARNING>
-Impossible ring stereo: atoms 9,12; atoms 3,5
+Impossible ring stereo: atoms 9,12; Impossible ring stereo: atoms 3,5
 
 $$$$
 
