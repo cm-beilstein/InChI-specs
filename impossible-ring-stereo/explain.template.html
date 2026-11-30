@@ -18,15 +18,16 @@ $style</style>
   <div>
     <h1>Physically impossible ring stereo</h1>
     <p class="lede">A drawing can show ring stereo that no real molecule can have: a hydrogen
-    pointing into a small cage, or a small ring fused trans. InChI encodes such a drawing
-    anyway and gives it its own identifier.</p>
+    pointing into a small cage, or a small ring fused trans. InChI still encodes such a
+    drawing, so it gets its own identifier, but now warns that it cannot exist.</p>
   </div>
   <div class="hero-pic">$drawn_pic</div>
 </header>
 
-<div class="dropped"><b>Proposal, to be discussed.</b> Nothing on this page is implemented yet.
-Every InChI shown is what standard InChI gives today. Discussion and details:
-<a href="https://github.com/IUPAC-InChI/InChI/issues/287">IUPAC-InChI/InChI #287</a>.</div>
+<div class="dropped"><b>Implemented, not yet released.</b> Pull request
+<a href="https://github.com/IUPAC-InChI/InChI/pull/341">#341</a> for
+<a href="https://github.com/IUPAC-InChI/InChI/issues/287">issue #287</a>. Standard options; every
+InChI and warning on this page is measured. The InChI itself does not change, only the warning.</div>
 
 <h2 id="cage">A hydrogen pointing into the cage</h2>
 <p>9-(Methylsulfonyl)-3-oxa-9-azabicyclo[3.3.1]nonan-7-amine. In a small bicycle like this
@@ -37,16 +38,19 @@ chemist meant the one on the right.</p>
   <div class="pic">$drawn_pic</div>
   <div><h3>As drawn: one H inside</h3>
   <div class="result"><span class="inchi">$drawn_tail</span></div>
-  <p>A chiral InChI (<code>/m0</code>) for a drawing of an impossible molecule. InChI warns,
-  but the warning does not say what is wrong:</p>
-  <p class="muted">$drawn_warn</p></div>
+  <p>A chiral InChI (<code>/m0</code>) for a drawing of an impossible molecule. Until now the
+  warning did not say what is wrong:</p>
+  <p class="muted">before: $drawn_old</p>
+  <p>Now it names the two bridgeheads (input atom numbers):</p>
+  <p class="muted">now: $drawn_new</p></div>
 </div>
 <div class="two">
   <div class="pic">$flipped_pic</div>
   <div><h3>One wedge flipped: both H outside</h3>
   <div class="result"><span class="inchi">$flipped_tail</span></div>
   <p>The real compound: achiral, and the amine carbon becomes a stereocentre (endo/exo).
-  The two drawings of one compound get two different InChIs.</p></div>
+  The two drawings of one compound still get two different InChIs; the warning on the left
+  one tells which drawing to fix.</p></div>
 </div>
 
 <h2 id="rule">The check: in or out</h2>
@@ -56,8 +60,9 @@ out, the two bridgeheads have <i>mirror-image</i> local configurations. Equal co
 mean one points in.</p>
 <p>The smallest known "in" bridgehead is in bicyclo[4.3.1]decan-10-one (8 bridge atoms,
 Winkler 1988). The check flags it up to 7 bridge atoms: bicyclo[2.2.1], [2.2.2], [3.2.1],
-[3.3.1], [4.2.1] and similar.
-The limits are literature values and need checking.</p>
+[3.3.1], [4.2.1] and similar.</p>
+<p>InChI checks this only in a plain bicycle. If a bridge runs into a third ring (steroids,
+morphine, cages), the molecule is not checked at all.</p>
 
 <h2 id="trans">Small rings fused trans</h2>
 <p>A ring fusion is the same test with a zero-atom bridge. A cyclopropane fused to a
@@ -73,7 +78,8 @@ are known compounds).</p>
   <div class="pic">$trans_pic</div>
   <div><h3>trans-Bicyclo[3.1.0]hexane</h3>
   <div class="result"><span class="inchi">$trans_tail</span></div>
-  <p>Cannot exist, yet gets its own InChI, without any warning.</p></div>
+  <p>Cannot exist. Until now InChI said nothing; now it warns:</p>
+  <p class="muted">$trans_new</p></div>
 </div>
 <div class="scroll"><table>
   <tr><th>Smaller ring</th><th>Trans-fused partner</th></tr>
@@ -95,23 +101,28 @@ are known compounds).</p>
 the drawn twist (lower priority), and cages with several bridgehead pairs (the same test per
 pair; anything harder is left to 3D validators).</p>
 
-<h2 id="proposal">What would change</h2>
-<p>InChI would warn, e.g. "Impossible ring stereo", and name the atoms. The InChI itself stays
-as it is: InChI identifies what was drawn, not what was meant. Fixing the drawing is up to
-the person or program that made it.</p>
-<p>Your view counts: is a warning enough, are the size limits right, which cases are missing?
-Use the Comment buttons on this page or the general discussion below.</p>
+<h2 id="proposal">What changes</h2>
+<p>InChI warns "Impossible ring stereo" and names the two bridgehead atoms. The InChI itself
+stays as it is: InChI identifies what was drawn, not what was meant. Fixing the drawing is
+up to the person or program that made it.</p>
+<p>The small-ring limits for multiple bonds above and cages with several bridgehead pairs are
+not checked yet. Your view counts: use the Comment buttons on this page or the general
+discussion below.</p>
 
 <h2 id="use">How to use it</h2>
-<p>Nothing to switch on yet. Today InChI answers the impossible drawing with a general
-warning only:</p>
+<p>Nothing to switch on: the check runs with every stereo calculation. Draw the bridgehead
+substituents (or H) with wedges as usual. For the #287 drawing:</p>
 $use_cli
-<p>With the proposal, the log would also say what is wrong and name the bridgehead atoms;
-the InChI would stay the same.</p>
+<p>Before the change, the same command gave the same InChI with the general warning only:</p>
+$use_cli_old
+<p>Programs using the library get the same text in the message of
+<code>MakeINCHIFromMolfileText</code>, with return code
+<code>inchi_Ret_WARNING</code>.</p>
 
 <footer>
-<p>Every InChI on this page is computed by InChI with standard options, not typed in.
-Proposal: <a href="https://github.com/IUPAC-InChI/InChI/issues/287">IUPAC-InChI/InChI #287</a>.
+<p>Every InChI and warning on this page is computed by InChI with standard options, not typed in.
+Issue <a href="https://github.com/IUPAC-InChI/InChI/issues/287">#287</a>, pull request
+<a href="https://github.com/IUPAC-InChI/InChI/pull/341">#341</a>.
 All features: <a href="../">InChI Specifications</a>.</p>
 </footer>
 </main>

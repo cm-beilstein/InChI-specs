@@ -4,13 +4,13 @@
 |---|---|
 | **Doc version** | 0.2 |
 | **Date** | 2026-11-30 |
-| **Status** | implemented on branch `feature/287-impossible-ring-stereo` (not merged) |
+| **Status** | implemented on branch `feature/287-impossible-ring-stereo`, [PR #341](https://github.com/IUPAC-InChI/InChI/pull/341) (not merged) |
 | **Author** | C. Müller |
 | **Reviewers** | TBD |
 | **Requirement prefix** | `RS-` |
-| **Readiness** | ready with open points — warn-only behaviour agreed in #287; ring-size limits unverified, confirmed 2026-10-23 |
+| **Readiness** | ready — limits checked against the literature, warning text and scope (isolated bicycles) agreed, confirmed 2026-11-30 |
 | **Kick-off documents** | [`docs/impossible-ring-stereo/`](../docs/impossible-ring-stereo/) |
-| **Change history** | 0.1 (2026-10-23) — initial spec from [IUPAC-InChI/InChI#287]; strings measured with `atropisomers` 09043c1, standard options. 0.2 (2026-11-30) — implemented on `feature/287-impossible-ring-stereo` (`076cb68` tests, `6cac4d9` code, base `dev` `2e23453`). Literature check (§5.A): in,out-bicyclo[4.3.1]decan-10-one (bridge sum 8) and trans-bicyclo[4.1.0]heptanes are known, so in/out is flagged up to bridge sum 7 (was 8) and a 3-ring needs a trans partner of at least 6 (was 7). Warning text decided (§5.B). Only isolated bicycles are checked (§5.D). Strings measured with `6cac4d9` and `dev` `2e23453`. |
+| **Change history** | 0.1 (2026-10-23) — initial spec from [IUPAC-InChI/InChI#287]; strings measured with `atropisomers` 09043c1, standard options. 0.2 (2026-11-30) — implemented on `feature/287-impossible-ring-stereo` (`076cb68` tests, `6cac4d9` code, base `dev` `2e23453`). Literature check (§5.A): in,out-bicyclo[4.3.1]decan-10-one (bridge sum 8) and trans-bicyclo[4.1.0]heptanes are known, so in/out is flagged up to bridge sum 7 (was 8) and a 3-ring needs a trans partner of at least 6 (was 7). Warning text decided (§5.B). Only isolated bicycles are checked (§5.D), scope accepted by C. Müller. PR #341; site: examples page (molecules 141–156) and workflow diagram. Strings measured with `6cac4d9` and `dev` `2e23453`. |
 
 > Normative keywords (MUST/SHOULD/MAY) per [RFC 2119](../README.md#requirement-conventions-normative);
 > shared glossary and conventions in the [README](../README.md).
@@ -22,11 +22,11 @@
   unchanged (RS-R1–RS-R3).
 - ❌ **Missing:** cages and polycycles whose bridges branch (RS-R4), allenes in small rings
   (RS-R5), triple/Bredt bonds (RS-R6), tethered atropisomer axes (RS-R7).
-- ▶ **Next:** review and merge the branch; then RS-R4.
+- ▶ **Next:** review and merge [PR #341](https://github.com/IUPAC-InChI/InChI/pull/341); then RS-R4.
 
 **Feature:** warn when a drawing shows ring stereo that cannot exist: a bridgehead
 substituent pointing into a small cage, or a small ring fused trans. · **Branch:**
-`feature/287-impossible-ring-stereo` · **Sources:** [IUPAC-InChI/InChI#287]
+`feature/287-impossible-ring-stereo`, [PR #341](https://github.com/IUPAC-InChI/InChI/pull/341) · **Sources:** [IUPAC-InChI/InChI#287]
 ([snapshot](../docs/impossible-ring-stereo/issue-287.md)).
 
 ---

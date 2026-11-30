@@ -1,0 +1,201 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Impossible ring stereo: when does InChI warn?",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "You draw"
+        },
+        "backend": {
+          "label": "InChI checks"
+        },
+        "security": {
+          "label": "Not checked or allowed"
+        },
+        "database": {
+          "label": "InChI writes"
+        }
+      }
+    },
+    "output": "impossible-ring-stereo/workflow.html"
+  },
+  "lanes": [
+    {
+      "id": "draw",
+      "label": "You draw"
+    },
+    {
+      "id": "drop",
+      "label": "No warning",
+      "variant": "exception"
+    },
+    {
+      "id": "read",
+      "label": "InChI checks"
+    },
+    {
+      "id": "out",
+      "label": "InChI writes"
+    }
+  ],
+  "mainPath": [
+    "mol",
+    "pair",
+    "parity",
+    "size",
+    "inchi",
+    "warn"
+  ],
+  "nodes": [
+    {
+      "id": "mol",
+      "lane": "draw",
+      "col": 0,
+      "type": "external",
+      "label": "Bridged or fused ring",
+      "sublabel": "wedges at both bridgeheads",
+      "width": 176,
+      "icon": "person"
+    },
+    {
+      "id": "pair",
+      "lane": "read",
+      "col": 1,
+      "type": "backend",
+      "label": "Plain bicycle?",
+      "sublabel": "three bridges join two bridgeheads",
+      "width": 176
+    },
+    {
+      "id": "poly",
+      "lane": "drop",
+      "col": 1,
+      "type": "security",
+      "label": "Bridge enters a third ring",
+      "sublabel": "polycycles, cages: not checked",
+      "width": 176
+    },
+    {
+      "id": "parity",
+      "lane": "read",
+      "col": 2,
+      "type": "backend",
+      "label": "In or out?",
+      "sublabel": "same configuration at both ends",
+      "width": 176
+    },
+    {
+      "id": "size",
+      "lane": "read",
+      "col": 3,
+      "type": "backend",
+      "label": "Too small?",
+      "sublabel": "bridge sum ≤ 7 · trans 3/4-ring",
+      "width": 176
+    },
+    {
+      "id": "allowed",
+      "lane": "drop",
+      "col": 3,
+      "type": "security",
+      "label": "Big enough",
+      "sublabel": "known compounds: trans-[4.1.0], in/out [4.3.1]",
+      "width": 176
+    },
+    {
+      "id": "inchi",
+      "lane": "out",
+      "col": 4,
+      "type": "database",
+      "label": "InChI as drawn",
+      "sublabel": "unchanged, stereo layers included",
+      "width": 176
+    },
+    {
+      "id": "warn",
+      "lane": "out",
+      "col": 5,
+      "type": "database",
+      "label": "Warning in the log",
+      "sublabel": "Impossible ring stereo: atoms a,b",
+      "width": 176
+    }
+  ],
+  "edges": [
+    {
+      "id": "r1",
+      "from": "mol",
+      "to": "pair"
+    },
+    {
+      "id": "r2",
+      "from": "pair",
+      "to": "parity",
+      "label": "yes"
+    },
+    {
+      "id": "r3",
+      "from": "pair",
+      "to": "poly",
+      "label": "no",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "r4",
+      "from": "parity",
+      "to": "size",
+      "label": "in/out"
+    },
+    {
+      "id": "r5",
+      "from": "size",
+      "to": "inchi",
+      "label": "yes",
+      "role": "branch"
+    },
+    {
+      "id": "r6",
+      "from": "inchi",
+      "to": "warn"
+    },
+    {
+      "id": "r7",
+      "from": "size",
+      "to": "allowed",
+      "label": "no",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Issue #287, rows 141 and 142",
+      "items": [
+        "As drawn: /t7-,8-/m0/s1 and Impossible ring stereo: atoms 2,8",
+        "H flipped, the real compound: /t6-,7+,8-, no new warning"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Trans fusion, rows 149 and 151",
+      "items": [
+        "trans-Bicyclo[3.1.0]hexane: Impossible ring stereo: atoms 3,5",
+        "trans-Bicyclo[4.1.0]heptane is known: no warning"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Limits, rows 148 and 156",
+      "items": [
+        "in/out [4.3.1], bridge sum 8, is known: no warning",
+        "Cyclopropane trans-fused in a tricycle: not checked yet"
+      ]
+    }
+  ]
+}

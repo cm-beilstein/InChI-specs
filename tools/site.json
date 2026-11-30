@@ -41,10 +41,12 @@
     {
       "key": "impossible-ring-stereo",
       "title": "Physically impossible ring stereo (in/out bridgeheads, trans fusion)",
-      "status": "proposed",
-      "new": {"rev": "09043c1", "label": "atropisomers", "options": []},
+      "status": "implemented",
+      "old": {"rev": "2e23453", "label": "dev", "options": []},
+      "new": {"rev": "6cac4d9", "label": "feature/287-impossible-ring-stereo", "options": []},
+      "showWarnings": true,
       "docs": "impossible-ring-stereo",
-      "tracking": {"branch": "feature/287-impossible-ring-stereo", "issues": [287], "prs": []}
+      "tracking": {"branch": "feature/287-impossible-ring-stereo", "issues": [287], "prs": [341]}
     },
     {
       "key": "inchi-versioning",

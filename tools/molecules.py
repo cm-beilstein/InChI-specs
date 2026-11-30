@@ -303,6 +303,36 @@ ATROP_REVIEW = [
          wedges=[(7, 5, UP)]),
 ]
 
+RING_DATA = "../InChI-specs/impossible-ring-stereo/datasets"
+RING_287_FLIP = [("M  V30 8 1 8 9 CFG=1", "M  V30 8 1 8 9 CFG=3")]
+
+
+def ring(name):
+    return (RING_DATA + f"/{name}.mol", 0)
+
+
+RING_STEREO = [
+    dict(title="#287 as drawn: bridgehead H into the [3.3.1] cage", sdf=ring("bicyclononane_in_out")),
+    dict(title="#287 with the H flipped: the real compound", sdf=ring("bicyclononane_in_out"),
+         edit=RING_287_FLIP),
+    dict(title="in/out bicyclo[3.2.1]octane", sdf=ring("inout_bicyclo321")),
+    dict(title="out/out bicyclo[3.2.1]octane", sdf=ring("outout_bicyclo321")),
+    dict(title="in/out norbornane", sdf=ring("inout_norbornane")),
+    dict(title="in/out 1-methylbicyclo[3.2.1]octane: methyl bridgehead", sdf=ring("inout_me1_bicyclo321")),
+    dict(title="in/out bicyclo[4.2.1]nonane, bridge sum 7", sdf=ring("inout_bicyclo421")),
+    dict(title="edge: in/out bicyclo[4.3.1]decane, bridge sum 8 (known compound)",
+         sdf=ring("inout_bicyclo431")),
+    dict(title="trans-bicyclo[3.1.0]hexane", sdf=ring("trans_bicyclo310")),
+    dict(title="cis-bicyclo[3.1.0]hexane", sdf=ring("cis_bicyclo310")),
+    dict(title="edge: trans-bicyclo[4.1.0]heptane (known compound)", sdf=ring("trans_bicyclo410")),
+    dict(title="trans-bicyclo[2.2.0]hexane", sdf=ring("trans_bicyclo220")),
+    dict(title="edge: trans-bicyclo[3.2.0]heptane (known compound)", sdf=ring("trans_bicyclo320")),
+    dict(title="trans-decalin", sdf=ring("trans_decalin")),
+    dict(title="two components, one impossible bicycle each", sdf=ring("two_components")),
+    dict(title="limitation: cyclopropane trans-fused in a tricycle (not checked)",
+         sdf=ring("limit_tricycle")),
+]
+
 TABLES = [
     ("enhanced", "Enhanced stereochemistry (ABS / OR / AND)", ENHANCED),
     ("allenes", "Allenes", ALLENES),
@@ -312,6 +342,7 @@ TABLES = [
     ("versioning", "Version prefix and InChIKey flags", VERSIONING),
     ("cumulenes", "Longer cumulenes", CUMULENES),
     ("atrop_review", "Atropisomers: reviewer examples", ATROP_REVIEW),
+    ("ring_stereo", "Impossible ring stereo", RING_STEREO),
 ]
 
 # Spec folder of each table, and its section on that spec's explain page.
@@ -325,4 +356,5 @@ SPEC_OF = {
     "versioning": ("inchi-versioning", ""),
     "cumulenes": ("allenes", "#cumulenes"),
     "atrop_review": ("atropisomers", "#rules"),
+    "ring_stereo": ("impossible-ring-stereo", ""),
 }

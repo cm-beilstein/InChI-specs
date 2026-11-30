@@ -169,6 +169,13 @@ def run_cli(exe, block, opts):
         return open(out).read().splitlines(), open(log).read().splitlines()
 
 
+def run_warning(exe, block, opts):
+    """The log's warning text, e.g. "Impossible ring stereo: atoms 2,8", or ""."""
+    _, log = run_cli(exe, block, opts)
+    line = next((l for l in log if l.startswith("Warning (")), "")
+    return re.sub(r"^Warning \((.*)\) structure #\d+\.?$", r"\1", line)
+
+
 def run_inchi(exe, block, opts):
     """InChI string and canonical numbers {0-based input atom: number};
     the log's error line instead of the InChI when there is none.
@@ -338,6 +345,16 @@ def mark_diff(old, new, version=False):
     while n < min(len(old_b), len(new_b)) and old_b[n] == new_b[n]:
         n += 1
     return head + html.escape(new_b[:n]) + "<b>" + html.escape(new_b[n:]) + "</b>"
+
+
+def mark_text_diff(old, new):
+    """Bold the part of 'new' after its common prefix with 'old' (plain text)."""
+    n = 0
+    while n < min(len(old), len(new)) and old[n] == new[n]:
+        n += 1
+    if n == len(new):
+        return html.escape(new)
+    return html.escape(new[:n]) + "<b>" + html.escape(new[n:]) + "</b>"
 
 
 def describe(run):
@@ -590,6 +607,7 @@ def build():
         cfg = config[spec]
         old_run, new_run = cfg["old"], cfg["new"]
         show_key, version = cfg.get("inchiKey", False), cfg.get("markVersion", False)
+        show_warn = cfg.get("showWarnings", False)
         out = os.path.join(ROOT, spec, "examples")
         os.makedirs(os.path.join(out, "svg"), exist_ok=True)
         rows, sdf = [], []
@@ -618,6 +636,15 @@ def build():
                 keys = (f'<div class="key"><span class="tag">old</span>{html.escape(old_key)}</div>'
                         f'<div class="key"><span class="tag">new</span>'
                         f'{mark_diff(old_key, new_key, version)}</div>')
+            # Warning lines, for specs about warnings (the InChI does not change)
+            warns = ""
+            if show_warn:
+                old_warn = run_warning(old_exe, block, old_run["options"])
+                new_warn = run_warning(new_exe, block, new_run["options"])
+                record += f">  <OLD_WARNING>\n{old_warn}\n\n>  <NEW_WARNING>\n{new_warn}\n\n"
+                warns = (f'<div class="key"><span class="tag">old</span>{html.escape(old_warn or "no warning")}</div>'
+                         f'<div class="key"><span class="tag">new</span>'
+                         f'{mark_text_diff(old_warn, new_warn) if new_warn else "no warning"}</div>')
             sdf.append(block.rstrip("\n") + record + "$$$$")
 
             # id: deep link (#m13); data-term: its comment thread
@@ -629,7 +656,7 @@ def build():
                 f'alt="molecule {ident}">{html.escape(entry["title"])}</td>'
                 f'<td class="inchi"><div><span class="tag">old</span>{html.escape(old)}</div>'
                 f'<div{" class=same" if same else ""}><span class="tag">new</span>'
-                f'{mark_diff(old, new, version)}</div>{keys}</td></tr>')
+                f'{mark_diff(old, new, version)}</div>{keys}{warns}</td></tr>')
             print(f"{ident:3} {key:13} {new}", file=sys.stderr)
 
         open(os.path.join(out, f"{key}.sdf"), "w").write("\n".join(sdf) + "\n")
